@@ -1,0 +1,99 @@
+"""Quality checks. Run the matching check after each step and fix every FAIL before moving on.
+
+python qa.py setup    after step 1 (also creates the data folders)
+python qa.py data     after step 2 (datasets copied in)
+python qa.py splits   after step 3 (make_splits.py)
+"""
+import hashlib
+import importlib.metadata
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+IMAGES = {".png", ".jpg", ".jpeg"}
+
+# folder -> number of images it should contain
+SEND = {
+    "data/raw/send/Train/Kidney_stone": 1626,
+    "data/raw/send/Train/Normal": 2029,
+    "data/raw/send/Test/Kidney_stone": 741,
+    "data/raw/send/Test/Normal": 767,
+}
+DHAKA = {
+    "data/shifted/dhaka/Stone": 1377,
+    "data/shifted/dhaka/Normal": 5077,
+    "data/shifted/dhaka/Cyst": 3709,
+    "data/shifted/dhaka/Tumor": 2283,
+}
+failures = 0
+
+
+def check(name, ok, hint=""):
+    global failures
+    failures += not ok
+    print(("PASS  " if ok else "FAIL  ") + name + ("" if ok or not hint else f"\n      -> {hint}"))
+
+
+def images(folder):
+    return [p for p in (ROOT / folder).rglob("*") if p.suffix.lower() in IMAGES]
+
+
+def setup():
+    for folder in [*SEND, *DHAKA]:
+        (ROOT / folder).mkdir(parents=True, exist_ok=True)
+    for line in (ROOT / "requirements.txt").read_text().split():
+        package = line.split("==")[0]
+        try:
+            importlib.metadata.version(package)
+            ok = True
+        except importlib.metadata.PackageNotFoundError:
+            ok = False
+        check(f"{package} installed", ok, "pip install -r requirements.txt")
+    ignored = subprocess.run(["git", "check-ignore", "-q", "data/x.png"], cwd=ROOT).returncode == 0
+    check("datasets are kept out of GitHub", ignored, "add data/ to .gitignore")
+
+
+def data():
+    from PIL import Image
+    for folder, expected in {**SEND, **DHAKA}.items():
+        files = images(folder)
+        check(f"{folder}: {len(files)} of {expected} images", len(files) == expected,
+              "copy the images directly into this folder")
+        broken = []
+        for path in files:
+            try:
+                with Image.open(path) as im:
+                    im.load()
+            except Exception:
+                broken.append(path.name)
+        if files:
+            check(f"{folder}: every image opens", not broken, f"broken: {broken[:5]}")
+
+
+def splits():
+    import pandas as pd
+    if not (ROOT / "splits.csv").exists():
+        return check("splits.csv exists", False, "run: python make_splits.py")
+    df = pd.read_csv(ROOT / "splits.csv")
+    missing = [p for p in df["path"] if not (ROOT / p).exists()]
+    check("every listed image exists", not missing, f"missing: {missing[:3]}")
+    if missing:
+        return
+    # Hash the files again instead of trusting the CSV.
+    df["hash"] = [hashlib.md5((ROOT / p).read_bytes()).hexdigest() for p in df["path"]]
+    check("no image appears twice", df["hash"].is_unique)
+    check("no scan session is in two splits", (df.groupby("group")["split"].nunique() == 1).all())
+    check("train, val and test all exist", set(df["split"]) == {"train", "val", "test"})
+    check("both classes are in every split", (df.groupby("split")["label"].nunique() == 2).all())
+    check("labels match the folders", (df["path"].str.split("/").str[-2] == df["label"]).all())
+    check("shifted test (Dhaka) is not used", not df["path"].str.contains("shifted").any())
+
+
+if __name__ == "__main__":
+    steps = {"setup": setup, "data": data, "splits": splits}
+    if len(sys.argv) != 2 or sys.argv[1] not in steps:
+        raise SystemExit(__doc__)
+    steps[sys.argv[1]]()
+    print("\nAll checks passed." if not failures else f"\n{failures} check(s) failed. Fix them before the next step.")
+    sys.exit(failures > 0)

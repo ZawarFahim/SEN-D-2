@@ -1,0 +1,7 @@
+# Datasets and trained models are too big for GitHub
+data/
+models/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.claude/
