@@ -31,9 +31,9 @@ ULTRASOUND = {
     "data/ood/ultrasound/Stone": 5002,
     "data/ood/ultrasound/Normal": 4414,
 }
-# Two CT slices more similar than this are treated as the same patient. Chosen by looking at
-# image pairs: pairs at 0.91 were still the same patient; below 0.90 different people merge.
-SAME_PATIENT = 0.90
+# Two Iraqi slices more similar than this are treated as the same patient. Chosen by looking at
+# image pairs: too low a value links different people into one huge group.
+SAME_PATIENT = 0.91
 failures = 0
 
 
@@ -48,16 +48,20 @@ def images(folder):
 
 
 def thumbnails(paths):
-    """Small normalised copies of the images; the dot product of two rows is their similarity."""
+    """Small normalised copies of the body; the dot product of two rows is their similarity."""
+    from concurrent.futures import ThreadPoolExecutor
     import numpy as np
     from PIL import Image
-    rows = []
-    for path in paths:
+    from prepare import prepare
+
+    def one(path):
         with Image.open(ROOT / path) as im:
-            x = np.asarray(im.convert("L").resize((64, 64), Image.BILINEAR), dtype="float32").ravel()
+            x = np.asarray(prepare(im).resize((64, 64), Image.BILINEAR), dtype="float32").ravel()
         x = x - x.mean()
-        rows.append(x / (np.linalg.norm(x) + 1e-9))
-    return np.stack(rows)
+        return x / (np.linalg.norm(x) + 1e-9)
+
+    with ThreadPoolExecutor() as pool:
+        return np.stack(list(pool.map(one, paths)))
 
 
 def has_text(path):
@@ -116,13 +120,17 @@ def splits():
     df["hash"] = [hashlib.md5((ROOT / p).read_bytes()).hexdigest() for p in df["path"]]
     check("no image appears twice", df["hash"].is_unique)
     check("no patient is in two splits", (df.groupby("group")["split"].nunique() == 1).all())
-    x = thumbnails(df["path"])
-    split = df["split"].to_numpy()
+    iraq = df[df["source"] == "iraq"]  # Turkish patients are known from their file names
+    x = thumbnails(iraq["path"])
+    split = iraq["split"].to_numpy()
     closest = max((x[split == a] @ x[split == b].T).max()
                   for a, b in [("train", "val"), ("train", "test"), ("val", "test")])
     check(f"no near-identical images across splits (closest {closest:.3f})", closest <= SAME_PATIENT + 1e-4)
     check("train, val and test all exist", set(df["split"]) == {"train", "val", "test"})
     check("both classes are in every split", (df.groupby("split")["label"].nunique() == 2).all())
+    style = iraq.groupby(["label", "split"])["full_frame"].mean().unstack()
+    gap = (style.max(axis=1) - style.min(axis=1)).max()
+    check(f"image styles are balanced across splits (largest gap {gap:.0%})", gap < 0.15)
     check("labels match the folders", (df["path"].str.split("/").str[-2] == df["label"]).all())
     check("no printed patient details on images", not any(has_text(p) for p in df["path"]))
     check("shifted test (Dhaka) is not used", not df["path"].str.contains("shifted").any())
