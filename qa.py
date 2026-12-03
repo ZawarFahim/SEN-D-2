@@ -3,6 +3,7 @@
 python qa.py setup    after step 1 (also creates the data folders)
 python qa.py data     after step 2 (datasets copied in)
 python qa.py splits   after step 3 (make_splits.py)
+python qa.py shifted  after step 4 (make_shifted.py)
 """
 import hashlib
 import importlib.metadata
@@ -26,6 +27,13 @@ DHAKA = {
     "data/shifted/dhaka/Cyst": 3709,
     "data/shifted/dhaka/Tumor": 2283,
 }
+ULTRASOUND = {
+    "data/ood/ultrasound/Stone": 5002,
+    "data/ood/ultrasound/Normal": 4414,
+}
+# Two CT slices more similar than this are treated as the same patient. Chosen by looking at
+# image pairs: pairs at 0.91 were still the same patient; below 0.90 different people merge.
+SAME_PATIENT = 0.90
 failures = 0
 
 
@@ -39,8 +47,32 @@ def images(folder):
     return [p for p in (ROOT / folder).rglob("*") if p.suffix.lower() in IMAGES]
 
 
+def thumbnails(paths):
+    """Small normalised copies of the images; the dot product of two rows is their similarity."""
+    import numpy as np
+    from PIL import Image
+    rows = []
+    for path in paths:
+        with Image.open(ROOT / path) as im:
+            x = np.asarray(im.convert("L").resize((64, 64), Image.BILINEAR), dtype="float32").ravel()
+        x = x - x.mean()
+        rows.append(x / (np.linalg.norm(x) + 1e-9))
+    return np.stack(rows)
+
+
+def has_text(path):
+    """True if the scan has printed text (such as patient details) in a corner."""
+    import numpy as np
+    from PIL import Image
+    with Image.open(ROOT / path) as im:
+        x = np.asarray(im.convert("L").resize((512, 512)), dtype="float32")
+    corners = [x[:90, :110], x[:90, -110:], x[-90:, :110]]
+    # Text has many sharp edges: images with text score over 1100, clean ones under 400.
+    return max((abs(np.diff(c, axis=1)) > 60).sum() for c in corners) > 700
+
+
 def setup():
-    for folder in [*SEND, *DHAKA]:
+    for folder in [*SEND, *DHAKA, *ULTRASOUND]:
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
     for line in (ROOT / "requirements.txt").read_text().split():
         package = line.split("==")[0]
@@ -56,7 +88,7 @@ def setup():
 
 def data():
     from PIL import Image
-    for folder, expected in {**SEND, **DHAKA}.items():
+    for folder, expected in {**SEND, **DHAKA, **ULTRASOUND}.items():
         files = images(folder)
         check(f"{folder}: {len(files)} of {expected} images", len(files) == expected,
               "copy the images directly into this folder")
@@ -83,15 +115,41 @@ def splits():
     # Hash the files again instead of trusting the CSV.
     df["hash"] = [hashlib.md5((ROOT / p).read_bytes()).hexdigest() for p in df["path"]]
     check("no image appears twice", df["hash"].is_unique)
-    check("no scan session is in two splits", (df.groupby("group")["split"].nunique() == 1).all())
+    check("no patient is in two splits", (df.groupby("group")["split"].nunique() == 1).all())
+    x = thumbnails(df["path"])
+    split = df["split"].to_numpy()
+    closest = max((x[split == a] @ x[split == b].T).max()
+                  for a, b in [("train", "val"), ("train", "test"), ("val", "test")])
+    check(f"no near-identical images across splits (closest {closest:.3f})", closest <= SAME_PATIENT + 1e-4)
     check("train, val and test all exist", set(df["split"]) == {"train", "val", "test"})
     check("both classes are in every split", (df.groupby("split")["label"].nunique() == 2).all())
     check("labels match the folders", (df["path"].str.split("/").str[-2] == df["label"]).all())
+    check("no printed patient details on images", not any(has_text(p) for p in df["path"]))
     check("shifted test (Dhaka) is not used", not df["path"].str.contains("shifted").any())
 
 
+def shifted():
+    import pandas as pd
+    if not (ROOT / "shifted.csv").exists():
+        return check("shifted.csv exists", False, "run: python make_shifted.py")
+    df = pd.read_csv(ROOT / "shifted.csv")
+    missing = [p for p in df["path"] if not (ROOT / p).exists()]
+    check("every listed image exists", not missing, f"missing: {missing[:3]}")
+    if missing:
+        return
+    test = df[df["use"] == "shifted_test"]
+    hashes = pd.Series([hashlib.md5((ROOT / p).read_bytes()).hexdigest() for p in test["path"]])
+    check("no image appears twice", hashes.is_unique)
+    check("only stone and normal scans are in the shifted test", set(test["label"]) == {"Kidney_stone", "Normal"})
+    check("no scan has both labels", (test.groupby("group")["label"].nunique() == 1).all())
+    known = thumbnails(pd.read_csv(ROOT / "splits.csv")["path"])
+    closest = (thumbnails(test["path"]) @ known.T).max()
+    check(f"no patients shared with the training data (closest {closest:.3f})", closest <= SAME_PATIENT)
+    check("no printed patient details on images", not any(has_text(p) for p in test["path"]))
+
+
 if __name__ == "__main__":
-    steps = {"setup": setup, "data": data, "splits": splits}
+    steps = {"setup": setup, "data": data, "splits": splits, "shifted": shifted}
     if len(sys.argv) != 2 or sys.argv[1] not in steps:
         raise SystemExit(__doc__)
     steps[sys.argv[1]]()
