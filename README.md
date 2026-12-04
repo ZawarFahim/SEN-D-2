@@ -15,7 +15,7 @@ Do not start a step until the check before it passes.
 | 5 | `python pack_data.py`, then upload `data/scans.npz` to Google Drive | The notebook loads 3,504 / 702 / 702 scans |
 | 6 | Train the baseline: [open `baseline.ipynb` in Colab](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/baseline.ipynb) | The 5 QA cells in the notebook |
 | 7 | Run ablations: [open `ablations.ipynb` in Colab](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/ablations.ipynb) | Only one setting differs from the baseline; 3 seeds each; validation data only |
-| 8 | Shrink the model | Small model gives the same answers after saving and reloading |
+| 8 | Train the small models: [open `shrink.ipynb` in Colab](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/shrink.ipynb), then run `python shrink.py` | Stone recall stays close to the full model after shrinking |
 | 9 | Test trust | Recall is computed for `Kidney_stone`, not `Normal` |
 | 10 | Run the Dhaka test | Run once, after every choice is final |
 | 11 | Update the demo | Try a stone, a normal scan and a non-CT photo |

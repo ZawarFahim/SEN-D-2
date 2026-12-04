@@ -7,3 +7,5 @@ matplotlib==3.10.1
 torch==2.13.0
 torchvision==0.28.0
 streamlit==1.56.0
+onnx==1.22.0
+onnxruntime==1.27.0

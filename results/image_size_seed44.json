@@ -1,0 +1,130 @@
+{
+  "config": {
+    "name": "image_size",
+    "model": "efficientnet_b0",
+    "pretrained": true,
+    "size": 320,
+    "augment": false,
+    "class_weights": false,
+    "label_smoothing": 0.0,
+    "weight_decay": 0.01,
+    "learning_rate": 0.0001,
+    "batch_size": 32,
+    "epochs": 10,
+    "seed": 44
+  },
+  "best": {
+    "epoch": 10,
+    "train_loss": 0.009319473884774398,
+    "val_loss": 0.06262853741645813,
+    "stone_recall": 0.9778481012658228,
+    "macro_f1": 0.979856693119958,
+    "accuracy": 0.98005698005698,
+    "missed_stones": 7,
+    "false_alarms": 7
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.44356977714037676,
+      "val_loss": 0.21980741620063782,
+      "stone_recall": 0.8892405063291139,
+      "macro_f1": 0.9361274473311993,
+      "accuracy": 0.9373219373219374,
+      "missed_stones": 35,
+      "false_alarms": 9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11531617343767521,
+      "val_loss": 0.09184542298316956,
+      "stone_recall": 0.9651898734177216,
+      "macro_f1": 0.9726385968511206,
+      "accuracy": 0.9729344729344729,
+      "missed_stones": 11,
+      "false_alarms": 8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.05333334169085693,
+      "val_loss": 0.10306913405656815,
+      "stone_recall": 0.9588607594936709,
+      "macro_f1": 0.969740075003233,
+      "accuracy": 0.9700854700854701,
+      "missed_stones": 13,
+      "false_alarms": 8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.03022525690329355,
+      "val_loss": 0.0844244584441185,
+      "stone_recall": 0.9810126582278481,
+      "macro_f1": 0.9698578768838827,
+      "accuracy": 0.9700854700854701,
+      "missed_stones": 6,
+      "false_alarms": 15
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.026482809140611817,
+      "val_loss": 0.08898095786571503,
+      "stone_recall": 0.9841772151898734,
+      "macro_f1": 0.9741573952879581,
+      "accuracy": 0.9743589743589743,
+      "missed_stones": 5,
+      "false_alarms": 13
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.020469615708528205,
+      "val_loss": 0.08752801269292831,
+      "stone_recall": 0.9841772151898734,
+      "macro_f1": 0.9813112437668308,
+      "accuracy": 0.9814814814814815,
+      "missed_stones": 5,
+      "false_alarms": 8
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.013121103499417936,
+      "val_loss": 0.09006109833717346,
+      "stone_recall": 0.9873417721518988,
+      "macro_f1": 0.9813213420961605,
+      "accuracy": 0.9814814814814815,
+      "missed_stones": 4,
+      "false_alarms": 9
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.012848443698528897,
+      "val_loss": 0.10092303156852722,
+      "stone_recall": 0.9746835443037974,
+      "macro_f1": 0.9741161047154738,
+      "accuracy": 0.9743589743589743,
+      "missed_stones": 8,
+      "false_alarms": 10
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.010726625987578509,
+      "val_loss": 0.08328048884868622,
+      "stone_recall": 0.9778481012658228,
+      "macro_f1": 0.9812900937545488,
+      "accuracy": 0.9814814814814815,
+      "missed_stones": 7,
+      "false_alarms": 6
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.009319473884774398,
+      "val_loss": 0.06262853741645813,
+      "stone_recall": 0.9778481012658228,
+      "macro_f1": 0.979856693119958,
+      "accuracy": 0.98005698005698,
+      "missed_stones": 7,
+      "false_alarms": 7
+    }
+  ],
+  "torch": "2.14.1+cu130",
+  "parameters": 4010110
+}

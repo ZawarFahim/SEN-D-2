@@ -79,6 +79,21 @@ def build_model(config):
     return model.to(DEVICE)
 
 
+def load_run(run):
+    """Load a trained model and its settings."""
+    file = ROOT / f"results/{run}.json"
+    config = json.loads(file.read_text())["config"] if file.exists() else CONFIG
+    model = build_model({**config, "pretrained": False})
+    model.load_state_dict(torch.load(ROOT / f"models/{run}.pt", map_location=DEVICE, weights_only=True))
+    return model.eval(), config
+
+
+def copy_teacher(student, teacher, temperature=4):
+    """Distillation loss: small when the student gives the same probabilities as the teacher."""
+    student, teacher = (nn.functional.log_softmax(logits / temperature, 1) for logits in [student, teacher])
+    return nn.functional.kl_div(student, teacher, reduction="batchmean", log_target=True) * temperature ** 2
+
+
 @torch.no_grad()
 def predict(model, data, config):
     """Return the model's raw outputs (logits) and the true labels."""
@@ -113,12 +128,21 @@ def train(config, data, save=True):
     loss_function = nn.CrossEntropyLoss(weights, label_smoothing=config["label_smoothing"])
     optimizer = torch.optim.AdamW(model.parameters(), config["learning_rate"], weight_decay=config["weight_decay"])
 
+    # Distillation: with config["teacher"] set, half of the loss is copying that model (same input size).
+    teacher = load_run(config["teacher"])[0] if config.get("teacher") else None
+
     history, best = [], None
     for epoch in range(config["epochs"]):
         model.train()
         total = 0
         for x, y in loader:
-            loss = loss_function(model(x.to(DEVICE)), y.to(DEVICE))
+            x = x.to(DEVICE)
+            logits = model(x)
+            loss = loss_function(logits, y.to(DEVICE))
+            if teacher:
+                with torch.no_grad():
+                    target = teacher(x)
+                loss = (loss + copy_teacher(logits, target)) / 2
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
