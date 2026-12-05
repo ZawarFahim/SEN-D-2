@@ -178,6 +178,26 @@
       "false_alarms": 30,
       "flagged": 0.349002849002849,
       "missed_not_flagged": 7
+    },
+    {
+      "change": "small black square",
+      "stone_recall": 0.8924050632911392,
+      "macro_f1": 0.941887417218543,
+      "accuracy": 0.9430199430199431,
+      "missed_stones": 34,
+      "false_alarms": 6,
+      "flagged": 0.10256410256410256,
+      "missed_not_flagged": 17
+    },
+    {
+      "change": "large black square",
+      "stone_recall": 0.689873417721519,
+      "macro_f1": 0.8435185185185186,
+      "accuracy": 0.8518518518518519,
+      "missed_stones": 98,
+      "false_alarms": 6,
+      "flagged": 0.32763532763532766,
+      "missed_not_flagged": 36
     }
   ]
 }

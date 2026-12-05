@@ -139,7 +139,7 @@ Do not start a step until the check before it passes.
 | 6 | Train the baseline in [![Colab](https://img.shields.io/badge/-baseline.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/baseline.ipynb) | The 5 QA cells in the notebook |
 | 7 | Run the ablations in [![Colab](https://img.shields.io/badge/-ablations.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/ablations.ipynb) | One setting changed at a time; 3 seeds; validation data only |
 | 8 | Train the small models in [![Colab](https://img.shields.io/badge/-shrink.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/shrink.ipynb), then `python shrink.py` | Stone recall stays close to the full model |
-| 9 | `python trust.py` and `python gradcam.py image_size_seed42` | Wrong images are flagged, and the model looks at the stones |
+| 9 | `python trust.py`, `python occlusion.py` and `python gradcam.py image_size_seed42` | Wrong images are flagged, and the model looks at the stones |
 | 10 | `python final_test.py practice`, then `python final_test.py` | Run once, after every choice is final |
 | 11 | `python failures.py` and `python report/figures.py` | Figures appear in `results/` and `report/figures/` |
 | 12 | `python server.py`, then open http://localhost:8000 | Try a stone, a normal scan and a non-CT photo |
@@ -154,6 +154,7 @@ Seeds are fixed and every run saves its settings in `results/`.
 ├── qa.py               checks to run between steps
 ├── make_splits.py      cleans the data and splits it by patient
 ├── trust.py            calibration, "not sure" option, stress tests
+├── occlusion.py        stress test with parts of the scan covered
 ├── gradcam.py          heatmaps and the erase test
 ├── shrink.py           small, distilled and 8-bit models
 ├── final_test.py       the one-time final test

@@ -134,7 +134,7 @@ def stress():
     df = pd.DataFrame(json.loads((ROOT / "results/trust_image_size_seed42.json").read_text())["stress"])
     df = df.sort_values("missed_stones")
     silent, warned = df["missed_not_flagged"], df["missed_stones"] - df["missed_not_flagged"]
-    fig, ax = plt.subplots(figsize=(ONE, 2.6))
+    fig, ax = plt.subplots(figsize=(ONE, 2.95))
     names = df["change"].str.capitalize().replace({"Bad jpeg": "Bad JPEG"})
     ax.barh(names, silent, color=ORANGE, height=0.65, label="no warning")
     ax.barh(names, warned, left=silent, color=GREY, height=0.65, label="marked “not sure”", edgecolor="white", linewidth=0.5)

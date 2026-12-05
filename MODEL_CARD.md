@@ -63,9 +63,22 @@ These checks do not catch everything. Of 317 stones in the test scans, 16 were m
 
 - Many false alarms on scans with contrast dye.
 - Misses small stones, and many more stones when the scan is blurry or noisy.
+- If part of the scan is missing or covered, it can miss the stone without any warning. A black square over 4% of the image raised missed stones from 4 to 34 of 316, and half had no warning.
 - Judges one image at a time, not the patient's whole scan.
 
 Examples and fixes are in [failure_cases.md](failure_cases.md).
+
+## Ethical risks
+
+| Risk | Who it harms | What we did about it |
+|---|---|---|
+| **Trusting "no stone" too much.** A radiologist may read a "no stone" scan later or less carefully, and the patient waits in pain | Patient | The app only changes the order. A radiologist still reads every scan, and the website says so |
+| **Confident mistakes.** 10 of the 16 stones missed in the test scans had no "not sure" warning | Patient | Reported openly here and in the report. Not solved |
+| **Some hospitals are served worse.** On the Dhaka scans, 43% of healthy scans were called a stone | Patients and radiologists at hospitals that use contrast dye | The website asks for plain CT only. A hospital should test the model on its own scans before using it |
+| **Unknown fairness.** The datasets do not give age, sex or health, so we could not check whether it works equally well for everyone | Groups we could not measure | Stated as a limit. Needs data with this information |
+| **Use for something else.** People may try it on cysts, tumours or other kinds of image | Patient | "Not for" list above. The "not sure" checks flag 81% of tumour scans, 65% of cyst scans and all ultrasound images tested, but not all |
+| **Privacy.** CT scans are health data | Patient | The app runs on the user's own computer and does not save or send scans. Training used public, anonymised datasets |
+| **Licence.** The ImageNet weights are meant for research | Hospital | For research and teaching only, not for sale |
 
 ## Privacy
 
