@@ -1,0 +1,245 @@
+{
+  "time": "2026-12-05T00:04:25.799973",
+  "targets": {
+    "stone_recall": 0.9,
+    "shifted_macro_f1": 0.75,
+    "parameters": 25000000.0,
+    "ms_per_scan": 100,
+    "ece": 0.1
+  },
+  "final_model": "image_size_seed42",
+  "app_test": {
+    "recall_95%": [
+      0.9012828373343394,
+      0.9780648922171911
+    ],
+    "macro_f1_95%": [
+      0.9502116621718233,
+      0.985818116004822
+    ],
+    "share_flagged": 0.039886039886039885,
+    "missed_stones": 16,
+    "missed_not_flagged": 10
+  },
+  "app_dhaka": {
+    "recall_95%": [
+      0.9472062907118575,
+      0.9839827320028783
+    ],
+    "macro_f1_95%": [
+      0.5232821617295028,
+      0.6598257970331419
+    ],
+    "share_flagged": 0.6795033008487897,
+    "missed_stones": 42,
+    "missed_not_flagged": 8
+  },
+  "other_Cyst": {
+    "called_stone": 0.05176613852381706,
+    "flagged": 0.6540803897685749
+  },
+  "other_Tumor": {
+    "called_stone": 0.5028471350669861,
+    "flagged": 0.806395094174332
+  },
+  "rows": [
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 42,
+      "scans": "test",
+      "stone_recall": 0.9211356466876972,
+      "macro_f1": 0.9337763012181617,
+      "accuracy": 0.9344729344729344,
+      "missed_stones": 25,
+      "false_alarms": 21,
+      "ece": 0.04430307893671545
+    },
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 42,
+      "scans": "dhaka",
+      "stone_recall": 0.9389705882352941,
+      "macro_f1": 0.3634749377946423,
+      "accuracy": 0.3643508330713612,
+      "missed_stones": 83,
+      "false_alarms": 3961,
+      "ece": 0.5457334067041265
+    },
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 43,
+      "scans": "test",
+      "stone_recall": 0.9211356466876972,
+      "macro_f1": 0.9437318497296342,
+      "accuracy": 0.9444444444444444,
+      "missed_stones": 25,
+      "false_alarms": 14,
+      "ece": 0.028576736776237857
+    },
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 43,
+      "scans": "dhaka",
+      "stone_recall": 0.9477941176470588,
+      "macro_f1": 0.3297549650716448,
+      "accuracy": 0.33322854448286704,
+      "missed_stones": 71,
+      "false_alarms": 4171,
+      "ece": 0.5710716579028623
+    },
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 44,
+      "scans": "test",
+      "stone_recall": 0.9022082018927445,
+      "macro_f1": 0.9377909672632848,
+      "accuracy": 0.9387464387464387,
+      "missed_stones": 31,
+      "false_alarms": 12,
+      "ece": 0.021661131640105514
+    },
+    {
+      "model": "Baseline (224 pixels)",
+      "seed": 44,
+      "scans": "dhaka",
+      "stone_recall": 0.9117647058823529,
+      "macro_f1": 0.4573968345560243,
+      "accuracy": 0.46007544797233574,
+      "missed_stones": 120,
+      "false_alarms": 3315,
+      "ece": 0.3872983372462542
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 42,
+      "scans": "test",
+      "stone_recall": 0.9495268138801262,
+      "macro_f1": 0.9725692709200955,
+      "accuracy": 0.9729344729344729,
+      "missed_stones": 16,
+      "false_alarms": 3,
+      "ece": 0.022280035365341094
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 42,
+      "scans": "dhaka",
+      "stone_recall": 0.9691176470588235,
+      "macro_f1": 0.5922988359460508,
+      "accuracy": 0.6075133605784344,
+      "missed_stones": 42,
+      "false_alarms": 2455,
+      "ece": 0.271661402640647
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 43,
+      "scans": "test",
+      "stone_recall": 0.9495268138801262,
+      "macro_f1": 0.9725692709200955,
+      "accuracy": 0.9729344729344729,
+      "missed_stones": 16,
+      "false_alarms": 3,
+      "ece": 0.020577089059726418
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 43,
+      "scans": "dhaka",
+      "stone_recall": 0.9713235294117647,
+      "macro_f1": 0.6197984238404535,
+      "accuracy": 0.6387928324426281,
+      "missed_stones": 39,
+      "false_alarms": 2259,
+      "ece": 0.23271915176048927
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 44,
+      "scans": "test",
+      "stone_recall": 0.9589905362776026,
+      "macro_f1": 0.9711898351828747,
+      "accuracy": 0.9715099715099715,
+      "missed_stones": 13,
+      "false_alarms": 7,
+      "ece": 0.01943748586537835
+    },
+    {
+      "model": "Final model (320 pixels)",
+      "seed": 44,
+      "scans": "dhaka",
+      "stone_recall": 0.9661764705882353,
+      "macro_f1": 0.6878409171343942,
+      "accuracy": 0.7165985539138635,
+      "missed_stones": 46,
+      "false_alarms": 1757,
+      "ece": 0.18432395904553606
+    },
+    {
+      "model": "Small model",
+      "seed": 42,
+      "scans": "test",
+      "stone_recall": 0.9558359621451105,
+      "macro_f1": 0.9754728575744559,
+      "accuracy": 0.9757834757834758,
+      "missed_stones": 14,
+      "false_alarms": 3,
+      "ece": 0.016225100157946905
+    },
+    {
+      "model": "Small model",
+      "seed": 42,
+      "scans": "dhaka",
+      "stone_recall": 0.9632352941176471,
+      "macro_f1": 0.5315449852211048,
+      "accuracy": 0.539138635649167,
+      "missed_stones": 50,
+      "false_alarms": 2882,
+      "ece": 0.39219295522282993
+    },
+    {
+      "model": "Small model",
+      "seed": 43,
+      "scans": "test",
+      "stone_recall": 0.9621451104100947,
+      "macro_f1": 0.9726385968511206,
+      "accuracy": 0.9729344729344729,
+      "missed_stones": 12,
+      "false_alarms": 7,
+      "ece": 0.012662231582522093
+    },
+    {
+      "model": "Small model",
+      "seed": 43,
+      "scans": "dhaka",
+      "stone_recall": 0.9713235294117647,
+      "macro_f1": 0.4716489682817335,
+      "accuracy": 0.47343602640679033,
+      "missed_stones": 39,
+      "false_alarms": 3311,
+      "ece": 0.44740440402530113
+    },
+    {
+      "model": "Small model",
+      "seed": 44,
+      "scans": "test",
+      "stone_recall": 0.9652996845425867,
+      "macro_f1": 0.9812559691912708,
+      "accuracy": 0.9814814814814815,
+      "missed_stones": 11,
+      "false_alarms": 2,
+      "ece": 0.012080513004563802
+    },
+    {
+      "model": "Small model",
+      "seed": 44,
+      "scans": "dhaka",
+      "stone_recall": 0.9779411764705882,
+      "macro_f1": 0.6090216322517208,
+      "accuracy": 0.6259038038352719,
+      "missed_stones": 30,
+      "false_alarms": 2350,
+      "ece": 0.26547722731585477
+    }
+  ]
+}

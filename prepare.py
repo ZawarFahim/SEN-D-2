@@ -10,7 +10,7 @@ from scipy import ndimage
 SIZE = 320
 
 
-def prepare(image):
+def prepare(image, size=SIZE):
     image = image.convert("L")
     small = image.copy()
     small.thumbnail((256, 256))
@@ -28,4 +28,4 @@ def prepare(image):
     side = max(image.size)
     square = Image.new("L", (side, side))
     square.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
-    return square.resize((SIZE, SIZE), Image.LANCZOS)
+    return square.resize((size, size), Image.LANCZOS)

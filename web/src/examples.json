@@ -1,0 +1,33 @@
+[
+  {
+    "src": "/scans/scan-a.jpg",
+    "answer": "No stone",
+    "spot": null
+  },
+  {
+    "src": "/scans/scan-b.jpg",
+    "answer": "Not sure",
+    "spot": null
+  },
+  {
+    "src": "/scans/scan-c.jpg",
+    "answer": "Stone",
+    "spot": {
+      "x": 0.3042796415441177,
+      "y": 0.5419021905637255
+    }
+  },
+  {
+    "src": "/scans/scan-d.jpg",
+    "answer": "No stone",
+    "spot": null
+  },
+  {
+    "src": "/scans/scan-e.jpg",
+    "answer": "Stone",
+    "spot": {
+      "x": 0.3387013455069678,
+      "y": 0.39900288322921673
+    }
+  }
+]

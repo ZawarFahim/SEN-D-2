@@ -1,0 +1,7 @@
+version,stone_recall,macro_f1,size (MB),ms per scan
+"Full model, 32-bit",0.985 ± 0.007,0.984 ± 0.004,16.0,17.6
+"Full model, 8-bit",0.338 ± 0.127,0.635 ± 0.076,4.9,13.2
+"Small model, 32-bit",0.962 ± 0.003,0.976 ± 0.002,5.1,6.7
+"Small model, 8-bit",0.964 ± 0.002,0.975 ± 0.002,1.6,4.5
+"Small model, distilled, 32-bit",0.965 ± 0.000,0.976 ± 0.004,5.1,6.8
+"Small model, distilled, 8-bit",0.963 ± 0.007,0.974 ± 0.007,1.6,4.6

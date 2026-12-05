@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/urbanist";
+@import "@fontsource-variable/urbanist/wght-italic.css";
+
+@theme {
+  --font-sans: "Urbanist Variable", system-ui, sans-serif;
+  --color-sage: #93a5a9;
+  --color-ink: #0b1d23;
+  --color-deep: #0d252d;
+  --color-mint: #9be0b8;
+  --color-sky: #5b9dc7;
+  --color-stone: #e8443a;
+}
+
+html {
+  scroll-padding-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-sage);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Sage at the top, flowing into mint and blue at the bottom */
+@utility misty {
+  background:
+    radial-gradient(55% 60% at 0% 100%, var(--color-mint), transparent 72%),
+    radial-gradient(60% 62% at 46% 112%, var(--color-sky), transparent 72%),
+    linear-gradient(#819a9f, #6f8d93);
+}
+
+@utility panel {
+  border-radius: 1.75rem;
+  padding-inline: max(1.25rem, 4vw);
+}
+
+@utility pill {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}

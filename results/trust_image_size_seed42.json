@@ -1,0 +1,183 @@
+{
+  "ece_before": 0.010114502533208971,
+  "ece_after": 0.006798815098922776,
+  "temperature": 1.3380616370167269,
+  "not_sure": [
+    {
+      "cutoff": 0.5,
+      "answered": 1.0,
+      "not_sure": 0,
+      "missed_stones": 4,
+      "false_alarms": 6
+    },
+    {
+      "cutoff": 0.6,
+      "answered": 0.9985754985754985,
+      "not_sure": 1,
+      "missed_stones": 4,
+      "false_alarms": 6
+    },
+    {
+      "cutoff": 0.7,
+      "answered": 0.9914529914529915,
+      "not_sure": 6,
+      "missed_stones": 4,
+      "false_alarms": 5
+    },
+    {
+      "cutoff": 0.8,
+      "answered": 0.9857549857549858,
+      "not_sure": 10,
+      "missed_stones": 3,
+      "false_alarms": 4
+    },
+    {
+      "cutoff": 0.9,
+      "answered": 0.9700854700854701,
+      "not_sure": 21,
+      "missed_stones": 3,
+      "false_alarms": 3
+    },
+    {
+      "cutoff": 0.95,
+      "answered": 0.9472934472934473,
+      "not_sure": 37,
+      "missed_stones": 2,
+      "false_alarms": 1
+    },
+    {
+      "cutoff": 0.99,
+      "answered": 0.8162393162393162,
+      "not_sure": 129,
+      "missed_stones": 1,
+      "false_alarms": 0
+    }
+  ],
+  "unfamiliar_limit": 0.7613686820864676,
+  "ultrasound": {
+    "caught_by_low_confidence_0.9": 0.994,
+    "caught_by_unfamiliar_check": 1.0
+  },
+  "stress": [
+    {
+      "change": "nothing changed",
+      "stone_recall": 0.9873417721518988,
+      "macro_f1": 0.9856200581752632,
+      "accuracy": 0.9857549857549858,
+      "missed_stones": 4,
+      "false_alarms": 6,
+      "flagged": 0.05555555555555555,
+      "missed_not_flagged": 1
+    },
+    {
+      "change": "light noise",
+      "stone_recall": 0.9113924050632911,
+      "macro_f1": 0.9564505322712722,
+      "accuracy": 0.9572649572649573,
+      "missed_stones": 28,
+      "false_alarms": 2,
+      "flagged": 0.14102564102564102,
+      "missed_not_flagged": 5
+    },
+    {
+      "change": "heavy noise",
+      "stone_recall": 0.0,
+      "macro_f1": 0.3547794117647059,
+      "accuracy": 0.5498575498575499,
+      "missed_stones": 316,
+      "false_alarms": 0,
+      "flagged": 1.0,
+      "missed_not_flagged": 0
+    },
+    {
+      "change": "slight blur",
+      "stone_recall": 0.9113924050632911,
+      "macro_f1": 0.9564505322712722,
+      "accuracy": 0.9572649572649573,
+      "missed_stones": 28,
+      "false_alarms": 2,
+      "flagged": 0.1267806267806268,
+      "missed_not_flagged": 10
+    },
+    {
+      "change": "strong blur",
+      "stone_recall": 0.5949367088607594,
+      "macro_f1": 0.8019047619047619,
+      "accuracy": 0.8176638176638177,
+      "missed_stones": 128,
+      "false_alarms": 0,
+      "flagged": 0.6552706552706553,
+      "missed_not_flagged": 11
+    },
+    {
+      "change": "half resolution",
+      "stone_recall": 0.8607594936708861,
+      "macro_f1": 0.9341922984782359,
+      "accuracy": 0.9358974358974359,
+      "missed_stones": 44,
+      "false_alarms": 1,
+      "flagged": 0.2777777777777778,
+      "missed_not_flagged": 10
+    },
+    {
+      "change": "darker",
+      "stone_recall": 0.9556962025316456,
+      "macro_f1": 0.9682892975352546,
+      "accuracy": 0.9686609686609686,
+      "missed_stones": 14,
+      "false_alarms": 8,
+      "flagged": 0.0868945868945869,
+      "missed_not_flagged": 5
+    },
+    {
+      "change": "brighter",
+      "stone_recall": 0.9588607594936709,
+      "macro_f1": 0.9711720886684133,
+      "accuracy": 0.9715099715099715,
+      "missed_stones": 13,
+      "false_alarms": 7,
+      "flagged": 0.09259259259259259,
+      "missed_not_flagged": 5
+    },
+    {
+      "change": "low contrast",
+      "stone_recall": 0.9272151898734177,
+      "macro_f1": 0.958045070945006,
+      "accuracy": 0.9586894586894587,
+      "missed_stones": 23,
+      "false_alarms": 6,
+      "flagged": 0.15669515669515668,
+      "missed_not_flagged": 6
+    },
+    {
+      "change": "tilted 10 degrees",
+      "stone_recall": 0.9746835443037974,
+      "macro_f1": 0.9812790399507667,
+      "accuracy": 0.9814814814814815,
+      "missed_stones": 8,
+      "false_alarms": 5,
+      "flagged": 0.07692307692307693,
+      "missed_not_flagged": 4
+    },
+    {
+      "change": "upside down",
+      "stone_recall": 0.8860759493670886,
+      "macro_f1": 0.9403609177729935,
+      "accuracy": 0.9415954415954416,
+      "missed_stones": 36,
+      "false_alarms": 5,
+      "flagged": 0.3660968660968661,
+      "missed_not_flagged": 4
+    },
+    {
+      "change": "bad JPEG",
+      "stone_recall": 0.8512658227848101,
+      "macro_f1": 0.8886024297505333,
+      "accuracy": 0.8903133903133903,
+      "missed_stones": 47,
+      "false_alarms": 30,
+      "flagged": 0.349002849002849,
+      "missed_not_flagged": 7
+    }
+  ]
+}
