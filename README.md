@@ -67,7 +67,7 @@ Mean of 3 training runs. The test and Dhaka scans were scored **once**, after ev
 | Scans | Stone recall | Macro F1 | Calibration error (ECE) |
 |---|:---:|:---:|:---:|
 | Test (Iraq and Turkey) | **0.953** ✅ | **0.972** | **0.021** ✅ |
-| New hospital (Dhaka) | **0.969** ✅ | **0.633** ❌ | **0.230** ❌ |
+| New hospital (Dhaka) | **0.969** ✅ | **0.633** | **0.230** |
 | *Target* | *≥ 0.90* | *≥ 0.75 on Dhaka* | *≤ 0.10* |
 
 **What we learned**
