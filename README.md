@@ -17,7 +17,7 @@ A deep learning system that finds kidney stones in CT scans, moves them to the f
 [![Macro F1](https://img.shields.io/badge/macro_F1-0.972-2ea44f)](#results)
 [![Macro F1 new hospital](https://img.shields.io/badge/macro_F1_(new_hospital)-0.633-d73a49)](#results)
 [![Parameters](https://img.shields.io/badge/parameters-4.0M-blue)](#results)
-[![Speed](https://img.shields.io/badge/speed-34_ms%2Fscan_(CPU)-blue)](#results)
+[![Speed](https://img.shields.io/badge/speed-44_ms%2Fscan_(CPU)-blue)](#results)
 
 [![Report](https://img.shields.io/badge/Report-IEEE_PDF-B31B1B)](report/report.pdf)
 [![Model card](https://img.shields.io/badge/Model_card-read-6f42c1)](docs/MODEL_CARD.md)
@@ -58,7 +58,7 @@ flowchart LR
 | 🤔 **“Not sure” option** | Declines to answer when it is under 90% sure, or when the picture looks unlike its training scans |
 | 🔥 **Shows where it looked** | Grad-CAM heatmaps, checked with an erase test |
 | 🔒 **Private** | Runs on your own computer. Scans are not saved or sent anywhere |
-| ⚡ **Fast** | 34 ms per scan on a laptop CPU, 4.0M parameters |
+| ⚡ **Fast** | 44 ms per scan on a laptop CPU, 4.0M parameters |
 
 ## Results
 
@@ -142,7 +142,8 @@ Do not start a step until the check before it passes.
 | 9 | `python src/trust.py`, `python src/occlusion.py` and `python src/gradcam.py image_size_seed42` | Wrong images are flagged, and the model looks at the stones |
 | 10 | `python src/final_test.py practice`, then `python src/final_test.py` | Run once, after every choice is final |
 | 11 | `python src/failures.py` and `python report/figures.py` | Figures appear in `results/figures/` and `report/figures/` |
-| 12 | `python server.py`, then open http://localhost:8000 | Try a stone, a normal scan and a non-CT photo |
+| 12 | `python src/speed.py` | Both models are under 100 ms per scan |
+| 13 | `python server.py`, then open http://localhost:8000 | Try a stone, a normal scan and a non-CT photo |
 
 Seeds are fixed and every run saves its settings in `results/runs/`. To see the analysis without retraining, open [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb): it reads only the saved results and checks them.
 
@@ -163,6 +164,7 @@ Seeds are fixed and every run saves its settings in `results/runs/`. To see the 
 │   ├── gradcam.py         heatmaps and the erase test
 │   ├── shrink.py          small, distilled and 8-bit models
 │   ├── final_test.py      the one-time final test
+│   ├── speed.py           times the models on the CPU
 │   └── failures.py        draws the failure cases
 ├── notebooks/             Colab notebooks for training, and analysis.ipynb
 ├── splits/                which scan is in train, validation and test

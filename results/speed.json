@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-06T13:04:27.621150",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "cores": 8,
+  "torch_threads": 4,
+  "torch": "2.13.0+cpu",
+  "scans": 200,
+  "baseline_seed42": {
+    "size": 224,
+    "ms_median": 29.036249994533136,
+    "ms_10th_percentile": 25.305209984071553,
+    "ms_90th_percentile": 32.69203001400456
+  },
+  "image_size_seed42": {
+    "size": 320,
+    "ms_median": 44.03160003130324,
+    "ms_10th_percentile": 40.45367001090199,
+    "ms_90th_percentile": 47.241410019341856
+  }
+}

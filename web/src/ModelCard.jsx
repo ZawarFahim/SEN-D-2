@@ -10,7 +10,7 @@ const tabs = [
       ["Network", "EfficientNet-B0, pretrained on ImageNet. 4.0M parameters, 16 MB"],
       ["Input", "Grey image, cropped to the body, 320 × 320 pixels"],
       ["Training", "10 epochs, AdamW, learning rate 0.0001, batch size 32, seed 42"],
-      ["Speed", "34 ms per scan on a laptop without a GPU"],
+      ["Speed", "44 ms per scan on a laptop without a GPU"],
     ],
   },
   {

@@ -29,7 +29,7 @@ A radiologist still reads every scan. The app changes the order, never the diagn
 ## 4. Conflicts
 
 - **Patient and radiologist:** a stricter "not sure" rule misses fewer stones but gives the radiologist more scans to check early. On 702 validation scans, asking for 99% confidence instead of 90% cut missed stones from 3 to 1, but raised "not sure" scans from 21 to 129.
-- **Patient and hospital:** larger images find more stones but take longer. Going from 224 to 320 pixels raised stone recall from 91% to 98.5%, and the time from 19 ms to 34 ms per scan.
+- **Patient and hospital:** larger images find more stones but take longer. Going from 224 to 320 pixels raised stone recall from 91% to 98.5%, and the time from 29 ms to 44 ms per scan.
 
 When they disagree, **the patient comes first**, because a missed stone can harm someone and a false alarm costs a few minutes. The limit is the radiologist's time: if too many scans are marked urgent, the queue is no longer useful. That is why we chose 90% confidence and not 99%.
 
