@@ -1,6 +1,6 @@
 """Show one real example of each way the final model fails.
 
-Run after final_test.py:  python failures.py        Output: results/failures.png
+Run after final_test.py:  python src/failures.py        Output: results/figures/failures.png
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -14,7 +14,7 @@ from trust import STRESS
 
 model, config = load_run(FINAL)
 data = load_data()
-splits, shifted = pd.read_csv(ROOT / "splits.csv"), pd.read_csv(ROOT / "shifted.csv")
+splits, shifted = pd.read_csv(ROOT / "splits/splits.csv"), pd.read_csv(ROOT / "splits/shifted.csv")
 raw = np.load(ROOT / "results/final_test.npz")
 
 
@@ -65,4 +65,4 @@ for column, (title, image) in enumerate(cases.items()):
     bottom.imshow(gradcam(model, Scans(image[None], [0], config["size"])[0][0]), cmap="jet", alpha=0.35, vmin=0, vmax=1)
     top.axis("off"), bottom.axis("off")
 plt.tight_layout()
-plt.savefig(ROOT / "results/failures.png", dpi=110, bbox_inches="tight")
+plt.savefig(ROOT / "results/figures/failures.png", dpi=110, bbox_inches="tight")

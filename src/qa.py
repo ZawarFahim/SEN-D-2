@@ -1,9 +1,9 @@
 """Quality checks. Run the matching check after each step and fix every FAIL before moving on.
 
-python qa.py setup    after step 1 (also creates the data folders)
-python qa.py data     after step 2 (datasets copied in)
-python qa.py splits   after step 3 (make_splits.py)
-python qa.py shifted  after step 4 (make_shifted.py)
+python src/qa.py setup    after step 1 (also creates the data folders)
+python src/qa.py data     after step 2 (datasets copied in)
+python src/qa.py splits   after step 3 (make_splits.py)
+python src/qa.py shifted  after step 4 (make_shifted.py)
 """
 import hashlib
 import importlib.metadata
@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 IMAGES = {".png", ".jpg", ".jpeg"}
 
 # folder -> number of images it should contain
@@ -109,9 +109,9 @@ def data():
 
 def splits():
     import pandas as pd
-    if not (ROOT / "splits.csv").exists():
-        return check("splits.csv exists", False, "run: python make_splits.py")
-    df = pd.read_csv(ROOT / "splits.csv")
+    if not (ROOT / "splits/splits.csv").exists():
+        return check("splits.csv exists", False, "run: python src/make_splits.py")
+    df = pd.read_csv(ROOT / "splits/splits.csv")
     missing = [p for p in df["path"] if not (ROOT / p).exists()]
     check("every listed image exists", not missing, f"missing: {missing[:3]}")
     if missing:
@@ -138,9 +138,9 @@ def splits():
 
 def shifted():
     import pandas as pd
-    if not (ROOT / "shifted.csv").exists():
-        return check("shifted.csv exists", False, "run: python make_shifted.py")
-    df = pd.read_csv(ROOT / "shifted.csv")
+    if not (ROOT / "splits/shifted.csv").exists():
+        return check("shifted.csv exists", False, "run: python src/make_shifted.py")
+    df = pd.read_csv(ROOT / "splits/shifted.csv")
     missing = [p for p in df["path"] if not (ROOT / p).exists()]
     check("every listed image exists", not missing, f"missing: {missing[:3]}")
     if missing:
@@ -150,7 +150,7 @@ def shifted():
     check("no image appears twice", hashes.is_unique)
     check("only stone and normal scans are in the shifted test", set(test["label"]) == {"Kidney_stone", "Normal"})
     check("no scan has both labels", (test.groupby("group")["label"].nunique() == 1).all())
-    known = thumbnails(pd.read_csv(ROOT / "splits.csv")["path"])
+    known = thumbnails(pd.read_csv(ROOT / "splits/splits.csv")["path"])
     closest = (thumbnails(test["path"]) @ known.T).max()
     check(f"no patients shared with the training data (closest {closest:.3f})", closest <= SAME_PATIENT)
     check("no printed patient details on images", not any(has_text(p) for p in test["path"]))

@@ -1,7 +1,7 @@
 """The final test: test scans and Dhaka scans, scored ONCE after every choice is final.
 
-Practice on validation scans:  python final_test.py practice
-The real thing:                python final_test.py
+Practice on validation scans:  python src/final_test.py practice
+The real thing:                python src/final_test.py
 Output: results/final_test.json, .csv and raw answers in results/final_test.npz
 """
 import json
@@ -53,8 +53,8 @@ if __name__ == "__main__":
     if not practice and out.with_suffix(".json").exists():
         sys.exit("The final test has already been run. Its results are in results/final_test.json")
 
-    data, splits = load_data(), pd.read_csv(ROOT / "splits.csv")
-    shifted = pd.read_csv(ROOT / "shifted.csv")
+    data, splits = load_data(), pd.read_csv(ROOT / "splits/splits.csv")
+    shifted = pd.read_csv(ROOT / "splits/shifted.csv")
     if practice:
         val = splits[splits["split"] == "val"]
         sets = {"test": (*data["val"], val["group"]), "dhaka": (*data["val"], val["group"])}

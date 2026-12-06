@@ -13,7 +13,7 @@ import torch
 from PIL import Image
 
 ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 from gradcam import gradcam
 from prepare import prepare
 from train import Scans, load_data, load_run, predict
@@ -25,7 +25,7 @@ BLUE, ORANGE, GREY, INK = "#257de0", "#f47230", "#c9ced1", "#191919"
 plt.rcParams.update({"font.family": "Arial", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": "#8a8f92", "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6})
 
-splits, shifted = pd.read_csv(ROOT / "splits.csv"), pd.read_csv(ROOT / "shifted.csv")
+splits, shifted = pd.read_csv(ROOT / "splits/splits.csv"), pd.read_csv(ROOT / "splits/shifted.csv")
 raw = np.load(ROOT / "results/final_test.npz")
 
 

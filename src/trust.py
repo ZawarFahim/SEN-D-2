@@ -1,6 +1,6 @@
 """Can we trust the model? Calibration, "not sure" option, stress tests and wrong images.
 
-Run:  python trust.py image_size_seed42        Output: results/trust_{run}.png and .json
+Run:  python src/trust.py image_size_seed42        Output: results/figures/trust_{run}.png and .json
 Uses training and validation scans plus ultrasound pictures. Never the test or Dhaka scans.
 """
 import io
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     data = load_data()
     images, labels = data["val"]
     y = torch.as_tensor(labels)
-    groups = pd.read_csv(ROOT / "splits.csv").query("split == 'val'")["group"]
+    groups = pd.read_csv(ROOT / "splits/splits.csv").query("split == 'val'")["group"]
     logits, features = predict_with_features(model, images, config)
     report = {}
 
@@ -118,7 +118,7 @@ if __name__ == "__main__":
     distance = lambda f: known.kneighbors(f)[0].mean(1)
     val_distance = distance(features)
     limit = float(np.quantile(val_distance, 0.95))  # 5% of real scans are wrongly flagged
-    files = pd.read_csv(ROOT / "shifted.csv").query("label == 'Ultrasound'")["path"]
+    files = pd.read_csv(ROOT / "splits/shifted.csv").query("label == 'Ultrasound'")["path"]
     wrong = np.stack([np.asarray(prepare(Image.open(ROOT / f))) for f in files])
     wrong_logits, wrong_features = predict_with_features(model, wrong, config)
     wrong_chance = (wrong_logits / report["temperature"]).softmax(1).max(1).values.numpy()
@@ -146,5 +146,5 @@ if __name__ == "__main__":
     right.set(xlabel="stone recall (dashed line: 90% target)", xlim=(0, 1), title="Stress tests")
 
     plt.tight_layout()
-    plt.savefig(ROOT / f"results/trust_{run}.png", dpi=120)
+    plt.savefig(ROOT / f"results/figures/trust_{run}.png", dpi=120)
     (ROOT / f"results/trust_{run}.json").write_text(json.dumps(report, indent=2))

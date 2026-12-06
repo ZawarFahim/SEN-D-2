@@ -1,6 +1,6 @@
 """Occlusion stress test: cover part of each validation scan with a black square.
 
-Run after trust.py:  python occlusion.py        Adds rows to results/trust_image_size_seed42.json
+Run after trust.py:  python src/occlusion.py        Adds rows to results/trust_image_size_seed42.json
 Uses the temperature and "unfamiliar" limit that trust.py saved, so the "not sure" rule is the app's.
 Validation scans only. Never the test or Dhaka scans.
 """

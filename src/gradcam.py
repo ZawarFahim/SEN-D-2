@@ -1,6 +1,6 @@
 """Show where a trained model looks when it decides "stone" (Grad-CAM), on validation scans.
 
-Run:  python gradcam.py baseline_seed42        Output: results/gradcam_baseline_seed42.png
+Run:  python src/gradcam.py baseline_seed42        Output: results/figures/gradcam_baseline_seed42.png
 """
 import sys
 
@@ -41,7 +41,7 @@ if __name__ == "__main__":
     run = sys.argv[1] if len(sys.argv) > 1 else "baseline_seed42"
     model, config = load_run(run)
     data = load_data()["val"]
-    df = pd.read_csv(ROOT / "splits.csv").query("split == 'val'").reset_index(drop=True)
+    df = pd.read_csv(ROOT / "splits/splits.csv").query("split == 'val'").reset_index(drop=True)
     logits, labels = predict(model, data, config)
     df["stone"], df["chance"] = labels.numpy() == 1, logits.softmax(1)[:, 1].numpy()
     said_stone = df["chance"] > 0.5
@@ -67,7 +67,7 @@ if __name__ == "__main__":
                 bottom.imshow(data[0][i], cmap="gray")
                 bottom.imshow(gradcam(model, scans[i][0]), cmap="jet", alpha=0.4, vmin=0, vmax=1)
     plt.tight_layout()
-    out = ROOT / f"results/gradcam_{run}.png"
+    out = ROOT / f"results/figures/gradcam_{run}.png"
     out.parent.mkdir(exist_ok=True)
     plt.savefig(out, dpi=80)
     print("Saved", out)

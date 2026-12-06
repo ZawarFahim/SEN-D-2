@@ -1,6 +1,6 @@
 """Compare the full model with smaller and 8-bit versions: recall, size and speed on validation scans.
 
-Run:  python shrink.py        Output: results/shrink.csv and results/shrink.png
+Run:  python src/shrink.py        Output: results/shrink.csv and results/figures/shrink.png
 """
 import time
 
@@ -90,4 +90,4 @@ if __name__ == "__main__":
     axes[0].set_ylabel("macro F1 on validation (mean ± std, 3 seeds)")
     axes[1].legend(fontsize=8, loc="lower left")
     plt.tight_layout()
-    plt.savefig(ROOT / "results/shrink.png", dpi=120)
+    plt.savefig(ROOT / "results/figures/shrink.png", dpi=120)

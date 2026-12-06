@@ -2,7 +2,7 @@
 
 One real example of each way the final model fails. Top: the scan. Bottom: where the model looked for a stone.
 
-![Failure cases](results/failures.png)
+![Failure cases](../results/figures/failures.png)
 
 | # | What went wrong | Likely cause | How to fix it |
 |---|---|---|---|

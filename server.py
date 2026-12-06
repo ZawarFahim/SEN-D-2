@@ -5,6 +5,8 @@ Run:  python server.py        Then open http://localhost:8000
 import base64
 import io
 import json
+import sys
+from pathlib import Path
 from threading import Lock
 
 import numpy as np
@@ -14,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from sklearn.neighbors import NearestNeighbors
 
+sys.path.insert(0, str(Path(__file__).parent / "src"))  # the project code lives in src/
 from final_test import FINAL, SURE
 from gradcam import gradcam
 from prepare import prepare

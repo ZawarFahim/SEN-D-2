@@ -6,8 +6,8 @@
 A deep learning system that finds kidney stones in CT scans, moves them to the front of the reading queue, and says “not sure” when it should not be trusted.
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements.txt)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.13-EE4C2C?logo=pytorch&logoColor=white)](train.py)
-[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.27-005CED?logo=onnx&logoColor=white)](shrink.py)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.13-EE4C2C?logo=pytorch&logoColor=white)](src/train.py)
+[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.27-005CED?logo=onnx&logoColor=white)](src/shrink.py)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](server.py)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](web/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs&logoColor=white)](web/src/Kidneys.jsx)
@@ -20,8 +20,8 @@ A deep learning system that finds kidney stones in CT scans, moves them to the f
 [![Speed](https://img.shields.io/badge/speed-34_ms%2Fscan_(CPU)-blue)](#results)
 
 [![Report](https://img.shields.io/badge/Report-IEEE_PDF-B31B1B)](report/report.pdf)
-[![Model card](https://img.shields.io/badge/Model_card-read-6f42c1)](MODEL_CARD.md)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/baseline.ipynb)
+[![Model card](https://img.shields.io/badge/Model_card-read-6f42c1)](docs/MODEL_CARD.md)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/notebooks/baseline.ipynb)
 
 <img src="docs/hero.jpg" alt="The website: a headline reading “Read the urgent scan first”, two 3D glass kidneys with glowing spots, and a card showing a CT scan marked “Stone”" width="100%">
 
@@ -93,9 +93,9 @@ Mean of 3 training runs. The test and Dhaka scans were scored **once**, after ev
 <details>
 <summary><b>Failure cases</b></summary>
 
-![Six failure cases with heatmaps](results/failures.png)
+![Six failure cases with heatmaps](results/figures/failures.png)
 
-Causes and fixes are in [failure_cases.md](failure_cases.md).
+Causes and fixes are in [failure_cases.md](docs/failure_cases.md).
 
 </details>
 
@@ -131,38 +131,48 @@ Do not start a step until the check before it passes.
 
 | Step | Do | Check |
 |:---:|---|---|
-| 1 | `pip install -r requirements.txt` | `python qa.py setup` |
-| 2 | Copy the datasets into `data/` | `python qa.py data` |
-| 3 | `python make_splits.py` | `python qa.py splits` |
-| 4 | `python make_shifted.py` | `python qa.py shifted` |
-| 5 | `python pack_data.py`, then upload `data/scans.npz` to Google Drive | The notebook loads 3,504 / 702 / 702 scans |
-| 6 | Train the baseline in [![Colab](https://img.shields.io/badge/-baseline.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/baseline.ipynb) | The 5 QA cells in the notebook |
-| 7 | Run the ablations in [![Colab](https://img.shields.io/badge/-ablations.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/ablations.ipynb) | One setting changed at a time; 3 seeds; validation data only |
-| 8 | Train the small models in [![Colab](https://img.shields.io/badge/-shrink.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/shrink.ipynb), then `python shrink.py` | Stone recall stays close to the full model |
-| 9 | `python trust.py`, `python occlusion.py` and `python gradcam.py image_size_seed42` | Wrong images are flagged, and the model looks at the stones |
-| 10 | `python final_test.py practice`, then `python final_test.py` | Run once, after every choice is final |
-| 11 | `python failures.py` and `python report/figures.py` | Figures appear in `results/` and `report/figures/` |
+| 1 | `pip install -r requirements.txt` | `python src/qa.py setup` |
+| 2 | Copy the datasets into `data/` | `python src/qa.py data` |
+| 3 | `python src/make_splits.py` | `python src/qa.py splits` |
+| 4 | `python src/make_shifted.py` | `python src/qa.py shifted` |
+| 5 | `python src/pack_data.py`, then upload `data/scans.npz` to Google Drive | The notebook loads 3,504 / 702 / 702 scans |
+| 6 | Train the baseline in [![Colab](https://img.shields.io/badge/-baseline.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/notebooks/baseline.ipynb) | The 5 QA cells in the notebook |
+| 7 | Run the ablations in [![Colab](https://img.shields.io/badge/-ablations.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/notebooks/ablations.ipynb) | One setting changed at a time; 3 seeds; validation data only |
+| 8 | Train the small models in [![Colab](https://img.shields.io/badge/-shrink.ipynb-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/ZawarFahim/SEN-D-2/blob/main/notebooks/shrink.ipynb), then `python src/shrink.py` | Stone recall stays close to the full model |
+| 9 | `python src/trust.py`, `python src/occlusion.py` and `python src/gradcam.py image_size_seed42` | Wrong images are flagged, and the model looks at the stones |
+| 10 | `python src/final_test.py practice`, then `python src/final_test.py` | Run once, after every choice is final |
+| 11 | `python src/failures.py` and `python report/figures.py` | Figures appear in `results/figures/` and `report/figures/` |
 | 12 | `python server.py`, then open http://localhost:8000 | Try a stone, a normal scan and a non-CT photo |
 
-Seeds are fixed and every run saves its settings in `results/`.
+Seeds are fixed and every run saves its settings in `results/runs/`.
 
 ## Project structure
 
 ```text
-├── train.py            training code used by every experiment
-├── prepare.py          crops each scan to the body and resizes it
-├── qa.py               checks to run between steps
-├── make_splits.py      cleans the data and splits it by patient
-├── trust.py            calibration, "not sure" option, stress tests
-├── occlusion.py        stress test with parts of the scan covered
-├── gradcam.py          heatmaps and the erase test
-├── shrink.py           small, distilled and 8-bit models
-├── final_test.py       the one-time final test
-├── server.py           runs the model and serves the website
-├── *.ipynb             Colab notebooks for training
-├── web/                the website (React, Tailwind CSS, Motion, Three.js)
-├── results/            scores, tables and figures from every run
-└── report/             IEEE report and the script that draws its figures
+├── server.py              runs the model and serves the website
+├── requirements.txt
+├── src/                   project code
+│   ├── train.py           training code used by every experiment
+│   ├── prepare.py         crops each scan to the body and resizes it
+│   ├── qa.py              checks to run between steps
+│   ├── make_splits.py     cleans the data and splits it by patient
+│   ├── make_shifted.py    lists the Dhaka and ultrasound test images
+│   ├── pack_data.py       packs the scans into one file for Colab
+│   ├── trust.py           calibration, "not sure" option, stress tests
+│   ├── occlusion.py       stress test with parts of the scan covered
+│   ├── gradcam.py         heatmaps and the erase test
+│   ├── shrink.py          small, distilled and 8-bit models
+│   ├── final_test.py      the one-time final test
+│   └── failures.py        draws the failure cases
+├── notebooks/             Colab notebooks for training
+├── splits/                which scan is in train, validation and test
+├── results/
+│   ├── runs/              settings and scores of every training run
+│   ├── figures/           figures from the scripts
+│   └── *.csv, *.json      summary tables and final test results
+├── docs/                  model card, failure cases, requirements
+├── report/                IEEE report and the script that draws its figures
+└── web/                   the website (React, Tailwind CSS, Motion, Three.js)
 ```
 
 ## Data
@@ -181,9 +191,9 @@ Datasets and trained models are not stored on GitHub.
 | | |
 |---|---|
 | 📄 [Report](report/report.pdf) | The full project in IEEE format |
-| 🎯 [Requirements](project_requirements.md) | Who it is for and what it must achieve |
-| 🗂 [Model card](MODEL_CARD.md) | What the model can and cannot do |
-| 🔍 [Failure cases](failure_cases.md) | Where it goes wrong, why, and how to fix it |
+| 🎯 [Requirements](docs/project_requirements.md) | Who it is for and what it must achieve |
+| 🗂 [Model card](docs/MODEL_CARD.md) | What the model can and cannot do |
+| 🔍 [Failure cases](docs/failure_cases.md) | Where it goes wrong, why, and how to fix it |
 
 ## Team
 

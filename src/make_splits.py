@@ -1,6 +1,6 @@
 """Step 3: clean the SEN-D images and split them into train / val / test by patient.
 
-Run:  python make_splits.py        Output: splits.csv
+Run:  python src/make_splits.py        Output: splits/splits.csv
 """
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from qa import SAME_PATIENT, has_text, thumbnails
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 SEND = ROOT / "data/raw/send"
 
 rows = []
@@ -28,7 +28,7 @@ for path in sorted(SEND.glob("*/*/*")):
             "md5": hashlib.md5(path.read_bytes()).hexdigest(),
         })
 if not rows:
-    raise SystemExit(f"No images found in {SEND}. Run: python qa.py data")
+    raise SystemExit(f"No images found in {SEND}. Run: python src/qa.py data")
 df = pd.DataFrame(rows)
 print("Images found:", len(df))
 
@@ -70,6 +70,6 @@ df["split"] = "train"
 for name, (_, rows) in zip(["test", "val"], folds):
     df.loc[rows, "split"] = name
 
-df.sort_values("path").to_csv(ROOT / "splits.csv", index=False)
-print("\nSaved splits.csv")
+df.sort_values("path").to_csv(ROOT / "splits/splits.csv", index=False)
+print("\nSaved splits/splits.csv")
 print(pd.crosstab(df["split"], df["label"], margins=True))

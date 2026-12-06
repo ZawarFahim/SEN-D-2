@@ -1,6 +1,6 @@
 """Step 5: prepare the train / val / test scans and pack them into one file for Google Colab.
 
-Run:  python pack_data.py        Output: data/scans.npz (upload this to Google Drive)
+Run:  python src/pack_data.py        Output: data/scans.npz (upload this to Google Drive)
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -11,7 +11,7 @@ from PIL import Image
 
 from prepare import prepare
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 
 
 def load(path):
@@ -19,7 +19,7 @@ def load(path):
         return np.asarray(prepare(image))
 
 
-paths = pd.read_csv(ROOT / "splits.csv")["path"]
+paths = pd.read_csv(ROOT / "splits/splits.csv")["path"]
 with ThreadPoolExecutor() as pool:
     images = np.stack(list(pool.map(load, paths)))
 out = ROOT / "data/scans.npz"

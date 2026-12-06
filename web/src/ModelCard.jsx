@@ -179,7 +179,7 @@ export default function ModelCard() {
           <h2 className="text-4xl sm:text-5xl lg:text-6xl">Model card</h2>
           <p className="mt-5 max-w-[56ch] text-lg text-white/80">What the model is, what it is for, and where it goes wrong.</p>
         </div>
-        <a className="pill bg-white text-ink hover:bg-mint" href="https://github.com/ZawarFahim/SEN-D-2/blob/main/MODEL_CARD.md">
+        <a className="pill bg-white text-ink hover:bg-mint" href="https://github.com/ZawarFahim/SEN-D-2/blob/main/docs/MODEL_CARD.md">
           Full model card <span aria-hidden="true">↗</span>
         </a>
       </div>

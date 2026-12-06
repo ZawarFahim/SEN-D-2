@@ -13,7 +13,7 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision.models import get_model
 from torchvision.transforms import v2
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 STONE = 1  # kidney stone is the positive class (the old SEN-D notebook measured "normal" by mistake)
 
@@ -61,7 +61,7 @@ class Scans(Dataset):
 def load_data(file=ROOT / "data/scans.npz"):
     """Return {"train": (images, labels), "val": ..., "test": ...}."""
     packed = np.load(file)
-    df = pd.read_csv(ROOT / "splits.csv")
+    df = pd.read_csv(ROOT / "splits/splits.csv")
     if list(packed["paths"]) != list(df["path"]):
         raise ValueError("scans.npz does not match splits.csv. Run pack_data.py again.")
     images, labels = packed["images"], (df["label"] == "Kidney_stone").to_numpy().astype("int64")
@@ -81,7 +81,7 @@ def build_model(config):
 
 def load_run(run):
     """Load a trained model and its settings."""
-    file = ROOT / f"results/{run}.json"
+    file = ROOT / f"results/runs/{run}.json"
     config = json.loads(file.read_text())["config"] if file.exists() else CONFIG
     model = build_model({**config, "pretrained": False})
     model.load_state_dict(torch.load(ROOT / f"models/{run}.pt", map_location=DEVICE, weights_only=True))
@@ -161,7 +161,7 @@ def train(config, data, save=True):
     if save:
         run = f"{config['name']}_seed{config['seed']}"
         (ROOT / "models").mkdir(exist_ok=True)
-        (ROOT / "results").mkdir(exist_ok=True)
+        (ROOT / "results/runs").mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), ROOT / f"models/{run}.pt")
-        (ROOT / f"results/{run}.json").write_text(json.dumps(results, indent=2))
+        (ROOT / f"results/runs/{run}.json").write_text(json.dumps(results, indent=2))
     return model, results
