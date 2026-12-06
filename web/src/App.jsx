@@ -4,6 +4,7 @@ import Hero from "./Hero.jsx";
 import HowItWorks from "./HowItWorks.jsx";
 import Nav from "./Nav.jsx";
 import Queue from "./Queue.jsx";
+import ModelCard from "./ModelCard.jsx";
 import Results from "./Results.jsx";
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <HowItWorks />
         <Checker />
         <Results />
+        <ModelCard />
       </main>
       <footer className="px-[max(2rem,5vw)] pt-10 pb-28 md:pb-14">
         <p className="text-2xl font-bold">A radiologist still reads every scan.</p>
