@@ -144,7 +144,7 @@ Do not start a step until the check before it passes.
 | 11 | `python src/failures.py` and `python report/figures.py` | Figures appear in `results/figures/` and `report/figures/` |
 | 12 | `python server.py`, then open http://localhost:8000 | Try a stone, a normal scan and a non-CT photo |
 
-Seeds are fixed and every run saves its settings in `results/runs/`.
+Seeds are fixed and every run saves its settings in `results/runs/`. To see the analysis without retraining, open [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb): it reads only the saved results and checks them.
 
 ## Project structure
 
@@ -164,7 +164,7 @@ Seeds are fixed and every run saves its settings in `results/runs/`.
 │   ├── shrink.py          small, distilled and 8-bit models
 │   ├── final_test.py      the one-time final test
 │   └── failures.py        draws the failure cases
-├── notebooks/             Colab notebooks for training
+├── notebooks/             Colab notebooks for training, and analysis.ipynb
 ├── splits/                which scan is in train, validation and test
 ├── results/
 │   ├── runs/              settings and scores of every training run
@@ -193,6 +193,7 @@ Datasets and trained models are not stored on GitHub.
 | 📄 [Report](report/report.pdf) | The full project in IEEE format |
 | 🎯 [Requirements](docs/project_requirements.md) | Who it is for and what it must achieve |
 | 🗂 [Model card](docs/MODEL_CARD.md) | What the model can and cannot do |
+| 📊 [Analysis notebook](notebooks/analysis.ipynb) | Data, baseline against shifted test, calibration, “not sure”, stress tests, failure cases |
 | 🔍 [Failure cases](docs/failure_cases.md) | Where it goes wrong, why, and how to fix it |
 
 ## Team
