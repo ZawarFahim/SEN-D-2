@@ -1,6 +1,8 @@
-# Datasets and trained models are too big for GitHub
+# Datasets and unused trained models are too big for GitHub
 data/
-models/
+models/*
+!models/image_size_seed42.pt
+!models/image_size_seed42_features.npy
 __pycache__/
 .venv/
 .ipynb_checkpoints/

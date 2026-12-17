@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kidney-stone-triage
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
