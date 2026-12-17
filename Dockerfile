@@ -16,6 +16,10 @@ RUN pip install --no-cache-dir -r requirements-deploy.txt
 
 COPY . .
 
+# Choreo requires a numeric non-root UID in the 10000-20000 range.
+RUN useradd --uid 10001 --create-home appuser && chown -R 10001:10001 /app
+USER 10001
+
 EXPOSE 8000
 
 CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
